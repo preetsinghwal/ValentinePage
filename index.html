@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine ❤️</title>
+
+<style>
+* { box-sizing: border-box; font-family: Poppins, sans-serif; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+}
+
+h1 {
+  color: #ff4d6d;
+  min-height: 56px;
+}
+
+.buttons {
+  position: relative;
+  height: 200px;
+}
+
+#yesBtn {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 30px;
+  font-size: 16px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: #fff;
+  z-index: 2;
+}
+
+#noBtn {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 26px;
+  font-size: 16px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+  color: #555;
+  z-index: 3;
+}
+
+.gif {
+  width: 180px;
+  display: none;
+  margin: 15px auto;
+}
+
+.message {
+  display: none;
+  color: #ff4d6d;
+  font-size: 20px;
+}
+
+.music-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  background: #fff;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+  border: 1px solid #ff4d6d;
+}
+
+/* Developer button */
+.dev-btn {
+  position: fixed;
+  bottom: 15px;
+  right: 0%;
+  transform: translate(-100%, 20%);
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #ff4d6d;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  width: 85%;
+  max-width: 320px;
+}
+
+.modal-content h2 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.modal-content a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #ff4d6d;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.modal-content button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #ff4d6d;
+  color: #fff;
+  cursor: pointer;
+}
+
+.heart {
+  position: fixed;
+  font-size: 18px;
+  pointer-events: none;
+  animation: float 1s ease forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-80px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="music-btn" id="musicBtn">🎵</div>
+<button class="dev-btn" id="devBtn">👨‍💻 Developer</button>
+
+<div class="card">
+  <h1 id="question"></h1>
+
+  <img src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif"
+       class="gif" id="gif" />
+
+  <div class="buttons" id="btnArea">
+    <button id="noBtn">No 💔</button>
+    <button id="yesBtn">Yes ❤️</button>
+  </div>
+
+  <div class="message" id="message">Yay! You made my day 💕</div>
+</div>
+
+<!-- Developer Modal -->
+<div class="modal" id="devModal">
+  <div class="modal-content">
+    <h2>👨‍💻 Developer</h2>
+    <p>Built with ❤️ by <strong>Preet Singhwal</strong></p>
+    <a href="https://www.instagram.com/preet_singhwal/" target="_blank">
+      Click to Follow on Instagram 📸
+    </a>
+    <br />
+    <button onclick="closeDev()">Close</button>
+  </div>
+</div>
+
+<audio id="moveSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="yesSound" src="https://www.soundjay.com/human/sounds/applause-8.mp3"></audio>
+<audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+/* Typewriter */
+const text = "Will you be my Valentine? 💖";
+const question = document.getElementById("question");
+let i = 0;
+(function type() {
+  if (i < text.length) {
+    question.textContent += text[i++];
+    setTimeout(type, 60);
+  }
+})();
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const area = document.getElementById("btnArea");
+const gif = document.getElementById("gif");
+const message = document.getElementById("message");
+
+const moveSound = document.getElementById("moveSound");
+const yesSound = document.getElementById("yesSound");
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+/* No button */
+let noCount = 0;
+let yesScale = 1;
+
+noBtn.onclick = () => {
+  moveSound.currentTime = 0;
+  moveSound.play();
+
+  noCount++;
+  const texts = ["No 💔", "Are you sure?", "Really sure?", "Last chance 😭"];
+  noBtn.textContent = texts[Math.min(noCount, texts.length - 1)];
+
+  const maxX = area.clientWidth - noBtn.clientWidth - 10;
+  const maxY = area.clientHeight * 0.45;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+
+  yesScale += 0.1;
+  yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+
+  if (noCount > 6) noBtn.style.display = "none";
+};
+
+/* Yes button */
+yesBtn.onclick = () => {
+  yesSound.play();
+
+  bgMusic.currentTime = 0;
+  bgMusic.volume = 0;
+  bgMusic.play();
+  musicBtn.textContent = "⏸️";
+
+  let v = 0;
+  const fade = setInterval(() => {
+    v += 0.05;
+    bgMusic.volume = Math.min(v, 1);
+    if (v >= 1) clearInterval(fade);
+  }, 150);
+
+  gif.style.display = "block";
+  message.style.display = "block";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+
+  launchConfetti();
+};
+
+/* Confetti */
+function launchConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background =
+      ["#ff4d6d", "#ffd166", "#cdb4db"][Math.floor(Math.random() * 3)];
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+/* Hearts */
+document.body.onclick = e => {
+  if (e.target.tagName === "BUTTON") return;
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "❤️";
+  h.style.left = e.pageX + "px";
+  h.style.top = e.pageY + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 1000);
+};
+
+/* Music toggle */
+musicBtn.onclick = () => {
+  if (bgMusic.paused) {
+    bgMusic.play();
+    musicBtn.textContent = "⏸️";
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = "🎵";
+  }
+};
+
+/* Developer modal */
+const devModal = document.getElementById("devModal");
+document.getElementById("devBtn").onclick = () => {
+  devModal.style.display = "flex";
+};
+function closeDev() {
+  devModal.style.display = "none";
+}
+</script>
+
+</body>
+</html>
